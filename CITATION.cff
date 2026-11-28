@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, with the version (git tag) you used."
+type: software
+title: "Blending Simulator"
+abstract: >-
+  C++ libraries and a command line program for the simulation of stacking and reclaiming in bulk material blending beds, from fast
+  geometric models of the stockpile surface to a discrete element simulation of the particles.
+authors:
+  - family-names: Cipold
+    given-names: Michael
+    orcid: "https://orcid.org/0000-0001-7060-2259"
+repository-code: "https://github.com/jcbachmann/blending-simulation"
+license: MIT
+keywords:
+  - bulk material homogenization
+  - blending bed
+  - stockpile simulation
+  - discrete element method
