@@ -3,6 +3,7 @@
 [![Build Status](https://github.com/jcbachmann/blending-simulation/actions/workflows/build.yml/badge.svg)](https://github.com/jcbachmann/blending-simulation/actions/workflows/build.yml)
 [![Test Status](https://github.com/jcbachmann/blending-simulation/actions/workflows/test.yml/badge.svg)](https://github.com/jcbachmann/blending-simulation/actions/workflows/test.yml)
 [![Coverage](https://codecov.io/gh/jcbachmann/blending-simulation/branch/master/graph/badge.svg)](https://codecov.io/gh/jcbachmann/blending-simulation)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 This software package contains libraries and programs for the simulation of stacking and reclaiming in bulk material blending beds.
 
@@ -81,6 +82,11 @@ repository:
 - In the media: the mesh `Particle.mesh` with the materials `Particle_red`, `Particle_blue` and `Particle_yellow`, the textures
   `Heap.dds`, `Ground_diffusespecular.dds` and `Ground_normalheight.dds`, and the instancing and shadow shaders of the OGRE samples.
 
-## Releasing
+## Contributing and releasing
 
-How versions are numbered and releases are tagged, with a complete example, is described in [RELEASING.md](RELEASING.md).
+Building, testing and the commit conventions are described in [CONTRIBUTING.md](CONTRIBUTING.md); how versions are numbered and releases
+are tagged, with a complete example, in [RELEASING.md](RELEASING.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
