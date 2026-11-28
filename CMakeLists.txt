@@ -10,6 +10,7 @@ option(BUILD_FORMULA_SIMULATOR "Build formula simulator" OFF)
 option(BUILD_CLI "Build simulator CLI" OFF)
 option(BUILD_TOOLS "Build the calibration tools of the detailed simulator" OFF)
 option(ENABLE_COVERAGE "Enable code coverage reporting" OFF)
+option(ENABLE_WARNINGS "Compile the simulator's own targets with compiler warnings" OFF)
 
 project(BlendingSimulator VERSION 2026.4.1)
 
@@ -19,6 +20,15 @@ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR AND NOT CMAKE_BUILD_TYPE 
 endif ()
 
 include(cmake/Dependencies.cmake)
+
+# After the dependencies, so that only the targets of this project get the warnings, not the fetched libraries
+if (ENABLE_WARNINGS)
+	if (MSVC)
+		add_compile_options(/W4)
+	else ()
+		add_compile_options(-Wall -Wextra -Wpedantic)
+	endif ()
+endif ()
 
 if (ENABLE_COVERAGE AND (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang"))
 	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --coverage")

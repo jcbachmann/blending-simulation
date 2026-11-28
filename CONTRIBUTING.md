@@ -13,7 +13,8 @@ cmake --build build --parallel
 (cd build && ctest --output-on-failure)
 ```
 
-Continuous integration builds every simulator and the CLI in Release mode and runs the tests in Debug mode, with coverage on Linux.
+Continuous integration builds every simulator and the CLI in Release mode with compiler warnings (`-DENABLE_WARNINGS=ON`: `-Wall -Wextra
+-Wpedantic`, `/W4` with MSVC, for the project's own code only) and runs the tests in Debug mode, with coverage on Linux.
 
 ## Commits and pull requests
 
