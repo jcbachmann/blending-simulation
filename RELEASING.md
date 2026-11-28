@@ -4,6 +4,9 @@ A release is an annotated git tag `vX` on a commit of `master` whose project ver
 Nothing is built or published automatically: the GitHub workflows only run for pushes to `master` and for pull requests.
 The project version also becomes the output of `BlendingSimulatorCli --version`.
 
+Release tags are immutable: repository rules stop a pushed `v*` tag from being moved or deleted, because dependent projects build the
+simulator at that tag. A broken release is fixed with a new version, not by moving its tag.
+
 ## Version numbers
 
 Releases are numbered `YEAR.N`, counting the releases of a year (`2026.1`, `2026.2`, ...). Right after a release the version on
