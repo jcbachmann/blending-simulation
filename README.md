@@ -1,7 +1,6 @@
 # Blending Simulator
 
-[![Build Status](https://github.com/jcbachmann/blending-simulation/actions/workflows/build.yml/badge.svg)](https://github.com/jcbachmann/blending-simulation/actions/workflows/build.yml)
-[![Test Status](https://github.com/jcbachmann/blending-simulation/actions/workflows/test.yml/badge.svg)](https://github.com/jcbachmann/blending-simulation/actions/workflows/test.yml)
+[![CI](https://github.com/jcbachmann/blending-simulation/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/jcbachmann/blending-simulation/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/jcbachmann/blending-simulation/branch/master/graph/badge.svg)](https://codecov.io/gh/jcbachmann/blending-simulation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
