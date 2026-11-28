@@ -45,7 +45,9 @@ def ideal_volumes(n, total, x_min=10.0, x_max=49.0):
 
 def main():
     for path in sys.argv[1:]:
-        for line in open(path):
+        with open(path) as file:
+            lines = file.readlines()
+        for line in lines:
             line = line.strip()
             if not line.startswith("{"):
                 continue
