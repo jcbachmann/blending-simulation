@@ -335,7 +335,7 @@ void BlendingSimulatorFormula<Parameters>::drop(double x0, double z0, const Para
 	}
 	x0 = std::max(0.0, std::min(x0, double(this->simulationParameters.heapWorldSizeX)));
 
-	constexpr double pi = 3.14159265358979323846;
+	constexpr double piDouble = 3.14159265358979323846;
 	const double k = slope;
 	const double dx = cellX;
 	const int ic = std::max(0, std::min(int(std::floor(x0 / dx)), nx - 1));
@@ -378,7 +378,7 @@ void BlendingSimulatorFormula<Parameters>::drop(double x0, double z0, const Para
 	// or a cone on a flat ridge of height r, which holds V = (16 sqrt(2) / 9) (D r)^(3/2) / k^2 above it (D = H - r, small D), or a cone of
 	// volume V on flat ground, V = pi H^3 / (3 k^2), whichever is larger
 	const double ridgeHeight = std::max(ridge[ic], 1e-9);
-	const double coneHeight = std::cbrt(3.0 * volume * k * k / pi);
+	const double coneHeight = std::cbrt(3.0 * volume * k * k / piDouble);
 	double lower = 0.0;
 	double upper;
 	if (lastVolume > 0.0 && std::abs(x0 - lastX) <= 1.5 * dx && volume < 10.0 * lastVolume && volume > 0.1 * lastVolume) {

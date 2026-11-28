@@ -36,7 +36,7 @@ class AveragedParameters
 			}
 
 			volume += other.volume;
-			for (int i = 0; i < values.size(); i++) {
+			for (std::size_t i = 0; i < values.size(); i++) {
 				values[i] += other.values[i]; // Values already weighted
 			}
 		}
@@ -52,7 +52,7 @@ class AveragedParameters
 			}
 
 			volume += otherVolume;
-			for (int i = 0; i < values.size(); i++) {
+			for (std::size_t i = 0; i < values.size(); i++) {
 				values[i] += otherVolume * otherValues[i];
 			}
 		}

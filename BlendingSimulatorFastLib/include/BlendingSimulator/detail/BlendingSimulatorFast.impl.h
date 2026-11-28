@@ -9,7 +9,7 @@ blendingsimulator::BlendingSimulatorFast<Parameters>::BlendingSimulatorFast(Simu
 	, realWorldSizeFactor(1.0f / std::pow(simulationParameters.particlesPerCubicMeter, 1.0f / 3.0f))
 {
 	if (std::abs(90.0f - simulationParameters.reclaimAngle) < 0.01) {
-		tanReclaimAngle = 1e100;
+		tanReclaimAngle = std::numeric_limits<float>::infinity();
 	} else {
 		tanReclaimAngle = float(std::tan(simulationParameters.reclaimAngle * std::atan(1.0) * 4.0 / 180.0));
 	}
@@ -256,8 +256,8 @@ template<typename Parameters>
 void blendingsimulator::BlendingSimulatorFast<Parameters>::updateHeapMap()
 {
 	// Either way this is cache inefficient
-	for (int z = 0; z < this->heapSizeZ; z++) {
-		for (int x = 0; x < this->heapSizeX; x++) {
+	for (unsigned int z = 0; z < this->heapSizeZ; z++) {
+		for (unsigned int x = 0; x < this->heapSizeX; x++) {
 			const int height = stackedHeights[(x + 1) * rowLength + z + 1];
 			this->heapMap[z * this->heapSizeX + x] = height > 0 ? float(height) * realWorldSizeFactor : 0.0f;
 		}

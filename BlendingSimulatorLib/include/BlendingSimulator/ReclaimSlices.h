@@ -80,7 +80,7 @@ class ReclaimSlices
 
 		bool finished() const
 		{
-			return int(reclaimerPos / width + 0.5) >= slices.size();
+			return int(reclaimerPos / width + 0.5) >= static_cast<int>(slices.size());
 		}
 
 		Parameters reclaim(float position)
@@ -94,8 +94,9 @@ class ReclaimSlices
 				startPos = 0;
 			}
 
-			if (endPos > slices.size()) {
-				endPos = static_cast<int>(slices.size());
+			const int sliceCount = static_cast<int>(slices.size());
+			if (endPos > sliceCount) {
+				endPos = sliceCount;
 			}
 
 			Parameters p;
@@ -104,7 +105,7 @@ class ReclaimSlices
 				slices[i].clear();
 			}
 
-			if (endPos < slices.size()) {
+			if (endPos < sliceCount) {
 				auto& r = slices[endPos];
 				double popVolume = 0.0f;
 				if (startPos == endPos) {

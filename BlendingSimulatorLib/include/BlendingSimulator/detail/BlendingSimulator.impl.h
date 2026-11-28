@@ -5,22 +5,25 @@
 template<typename Parameters>
 blendingsimulator::BlendingSimulator<Parameters>::BlendingSimulator(SimulationParameters simulationParameters)
 	: simulationParameters(simulationParameters)
+	, paused(false)
 	, randomEngine(simulationParameters.seed ? *simulationParameters.seed : std::random_device{}())
 	, heapSizeX(0)
 	, heapSizeZ(0)
 	, heapMap(nullptr)
-	, paused(false)
 {
 }
 
+// Defined inside the namespace: ISO C++ looks up the name after ::~ in the scope of the name before it
+namespace blendingsimulator {
 template<typename Parameters>
-blendingsimulator::BlendingSimulator<Parameters>::~BlendingSimulator()
+BlendingSimulator<Parameters>::~BlendingSimulator()
 {
 	if (heapMap) {
 		delete[] heapMap;
 		heapMap = nullptr;
 	}
 }
+} // namespace blendingsimulator
 
 template<typename Parameters>
 float* blendingsimulator::BlendingSimulator<Parameters>::getHeapMap()
@@ -102,8 +105,8 @@ void blendingsimulator::BlendingSimulator<Parameters>::initializeHeapMap(unsigne
 	heapSizeZ = pHeapSizeZ;
 
 	heapMap = new float[pHeapSizeZ * pHeapSizeX];
-	for (int z = 0; z < pHeapSizeZ; z++) {
-		for (int x = 0; x < pHeapSizeX; x++) {
+	for (unsigned int z = 0; z < pHeapSizeZ; z++) {
+		for (unsigned int x = 0; x < pHeapSizeX; x++) {
 			heapMap[z * pHeapSizeX + x] = 0.0f;
 		}
 	}

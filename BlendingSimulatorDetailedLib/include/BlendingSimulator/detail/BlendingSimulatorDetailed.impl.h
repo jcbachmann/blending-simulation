@@ -51,11 +51,14 @@ blendingsimulator::BlendingSimulatorDetailed<Parameters>::BlendingSimulatorDetai
 	createWorld();
 }
 
+// Defined inside the namespace: ISO C++ looks up the name after ::~ in the scope of the name before it
+namespace blendingsimulator {
 template<typename Parameters>
-blendingsimulator::BlendingSimulatorDetailed<Parameters>::~BlendingSimulatorDetailed()
+BlendingSimulatorDetailed<Parameters>::~BlendingSimulatorDetailed()
 {
 	deleteOutputParticles();
 }
+} // namespace blendingsimulator
 
 template<typename Parameters>
 void blendingsimulator::BlendingSimulatorDetailed<Parameters>::createWorld()

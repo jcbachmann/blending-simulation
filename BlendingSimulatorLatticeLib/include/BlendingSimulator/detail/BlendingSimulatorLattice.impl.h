@@ -63,8 +63,8 @@ blendingsimulator::BlendingSimulatorLattice<Parameters>::BlendingSimulatorLattic
 template<typename Parameters>
 double blendingsimulator::BlendingSimulatorLattice<Parameters>::nativeTanAngleOfRepose()
 {
-	const double pi = std::atan(1.0) * 4.0;
-	return 4.0 / 3.0 * std::sqrt(pi / std::sqrt(3.0));
+	const double piDouble = std::atan(1.0) * 4.0;
+	return 4.0 / 3.0 * std::sqrt(piDouble / std::sqrt(3.0));
 }
 
 template<typename Parameters>
