@@ -111,7 +111,7 @@ void executeSimulation(bs::BlendingSimulator<bs::AveragedParameters>& simulator,
 
 			if (parameterCount >= 0) {
 				values.resize(static_cast<unsigned long>(parameterCount));
-				for (unsigned int i = 0; i < parameterCount; i++) {
+				for (int i = 0; i < parameterCount; i++) {
 					if (!(lineStream >> values[i])) {
 						throw std::runtime_error("invalid value at position " + std::to_string(i));
 					}
@@ -190,7 +190,7 @@ void executeSimulation(bs::BlendingSimulator<bs::AveragedParameters>& simulator,
 
 		if (out) {
 			out << "position\tvolume";
-			for (unsigned int i = 0; i < parameterCount; i++) {
+			for (int i = 0; i < parameterCount; i++) {
 				out << "\tp_" << (i + 1);
 			}
 			out << "\n";
@@ -200,7 +200,7 @@ void executeSimulation(bs::BlendingSimulator<bs::AveragedParameters>& simulator,
 				bs::AveragedParameters p = simulator.reclaim(position);
 
 				out << position << "\t" << p.getVolume();
-				for (unsigned int i = 0; i < parameterCount; i++) {
+				for (int i = 0; i < parameterCount; i++) {
 					out << "\t" << p.getValue(i);
 				}
 				out << "\n";
