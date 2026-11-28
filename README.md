@@ -7,6 +7,20 @@
 
 This software package contains libraries and programs for the simulation of stacking and reclaiming in bulk material blending beds.
 
+## Building
+
+Every simulator, the CLI, the visualizer and the tests are off by default and switched on with CMake options, for example the CLI with
+all simulators:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_CLI=ON -DBUILD_FAST_SIMULATOR=ON -DBUILD_DETAILED_SIMULATOR=ON \
+  -DBUILD_LATTICE_SIMULATOR=ON -DBUILD_CONE_SIMULATOR=ON -DBUILD_FORMULA_SIMULATOR=ON
+cmake --build build --parallel
+```
+
+The CLI is then `build/BlendingSimulatorCli/BlendingSimulatorCli`. `-DBUILD_TESTS=ON` adds the tests and `-DBUILD_VISUALIZER=ON` the
+visualizer (below); [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run the tests.
+
 ## Dependencies
 
 The following table lists all internal and external dependencies for the libraries and executables in this repository.
