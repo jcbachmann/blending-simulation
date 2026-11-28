@@ -5,6 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 This software package contains libraries and programs for the simulation of stacking and reclaiming in bulk material blending beds.
+How each simulator models the pile, what its parameters mean and when to use which is explained, with a 3D comparison of them, in the
+[documentation of blending-evaluation](https://jcbachmann.github.io/blending-evaluation/simulators/index.html), whose Python packages
+include the bindings of these simulators.
 
 ## Building
 
