@@ -1,0 +1,2 @@
+# Normalize line endings to LF in the repository and in checkouts, also on Windows
+* text=auto eol=lf
