@@ -5,14 +5,20 @@ on:
     branches: [ "master" ]
   pull_request:
     branches: [ "master" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     name: Test (${{ matrix.os }}, ${{ matrix.cpp_compiler }}, ${{ matrix.build_type }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     strategy:
       fail-fast: false
@@ -34,13 +40,9 @@ jobs:
             c_compiler: cl
 
     steps:
-    - uses: actions/checkout@v4
-
-    - name: Set reusable strings
-      id: strings
-      shell: bash
-      run: |
-        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Install System Dependencies (Linux)
       if: runner.os == 'Linux'
@@ -49,17 +51,17 @@ jobs:
         sudo apt-get install -y libglu1-mesa-dev lcov
 
     - name: Cache dependencies
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
-          ${{ steps.strings.outputs.build-output-dir }}/_deps
+          build/_deps
         key: ${{ runner.os }}-test-${{ matrix.cpp_compiler }}-${{ hashFiles('**/CMakeLists.txt', 'cmake/*.cmake') }}
         restore-keys: |
           ${{ runner.os }}-test-${{ matrix.cpp_compiler }}-
 
     - name: Configure CMake
       run: >
-        cmake -B ${{ steps.strings.outputs.build-output-dir }}
+        cmake -B build
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
@@ -73,41 +75,42 @@ jobs:
         -DBUILD_FORMULA_SIMULATOR=ON
         -DENABLE_COVERAGE=${{ runner.os == 'Linux' && 'ON' || 'OFF' }}
         -DEXPORT_TEST_RESULTS=ON
-        -S ${{ github.workspace }}
+        -S .
 
     - name: Build
-      run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --config ${{ matrix.build_type }} --parallel 2
+      run: cmake --build build --config ${{ matrix.build_type }} --parallel 2
 
     - name: Test
-      working-directory: ${{ steps.strings.outputs.build-output-dir }}
+      working-directory: build
       run: ctest --build-config ${{ matrix.build_type }} --output-on-failure
 
     - name: Generate Coverage Report
       if: runner.os == 'Linux'
-      working-directory: ${{ steps.strings.outputs.build-output-dir }}
+      working-directory: build
       run: |
         lcov --directory . --capture --output-file coverage.info --ignore-errors mismatch,inconsistent --rc geninfo_unexecuted_blocks=1
-        lcov --remove coverage.info '/usr/*' '${{ github.workspace }}/build/_deps/*' '*/test/*' --output-file coverage.info --ignore-errors mismatch,inconsistent
+        lcov --remove coverage.info '/usr/*' "$PWD/_deps/*" '*/test/*' --output-file coverage.info --ignore-errors mismatch,inconsistent
         lcov --list coverage.info
 
     - name: Upload Coverage report
       if: runner.os == 'Linux'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: coverage-report
-        path: ${{ steps.strings.outputs.build-output-dir }}/coverage.info
+        path: build/coverage.info
 
+    # workflows started by Dependabot get no secrets, and Codecov refuses uploads without the token from branches of this repository
     - name: Upload coverage to Codecov
-      if: runner.os == 'Linux'
-      uses: codecov/codecov-action@v4
+      if: runner.os == 'Linux' && github.event.pull_request.user.login != 'dependabot[bot]'
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
-        files: ${{ steps.strings.outputs.build-output-dir }}/coverage.info
+        files: build/coverage.info
         token: ${{ secrets.CODECOV_TOKEN }}
         fail_ci_if_error: true
 
     - name: Upload Test Results
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: test-results-${{ matrix.os }}-${{ matrix.cpp_compiler }}
-        path: ${{ steps.strings.outputs.build-output-dir }}/**/*.xml
+        path: build/**/*.xml

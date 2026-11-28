@@ -5,14 +5,20 @@ on:
     branches: [ "master" ]
   pull_request:
     branches: [ "master" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     name: Build (${{ matrix.os }}, ${{ matrix.cpp_compiler }}, ${{ matrix.build_type }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     strategy:
       fail-fast: false
@@ -39,13 +45,9 @@ jobs:
             c_compiler: cl
 
     steps:
-    - uses: actions/checkout@v4
-
-    - name: Set reusable strings
-      id: strings
-      shell: bash
-      run: |
-        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Install System Dependencies (Linux)
       if: runner.os == 'Linux'
@@ -54,17 +56,17 @@ jobs:
         sudo apt-get install -y libglu1-mesa-dev
 
     - name: Cache dependencies
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
-          ${{ steps.strings.outputs.build-output-dir }}/_deps
+          build/_deps
         key: ${{ runner.os }}-build-${{ matrix.cpp_compiler }}-${{ hashFiles('**/CMakeLists.txt', 'cmake/*.cmake') }}
         restore-keys: |
           ${{ runner.os }}-build-${{ matrix.cpp_compiler }}-
 
     - name: Configure CMake
       run: >
-        cmake -B ${{ steps.strings.outputs.build-output-dir }}
+        cmake -B build
         -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
@@ -76,7 +78,7 @@ jobs:
         -DBUILD_CONE_SIMULATOR=ON
         -DBUILD_FORMULA_SIMULATOR=ON
         -DBUILD_CLI=ON
-        -S ${{ github.workspace }}
+        -S .
 
     - name: Build
-      run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --config ${{ matrix.build_type }} --parallel 2
+      run: cmake --build build --config ${{ matrix.build_type }} --parallel 2
